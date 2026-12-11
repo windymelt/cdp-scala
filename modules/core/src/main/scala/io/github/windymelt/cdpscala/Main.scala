@@ -69,9 +69,10 @@ object Main extends IOApp.Simple {
                     )
                   )
                   _ <- s.enable()
+                  // Must be called before navigate: when called after it, scrollbars still appear in the screenshot.
+                  _ <- s.setScrollbarsHidden(true)
                   _ <- s.navigate("https://example.com/")
                   _ <- s.waitForLifecycleEvent("networkAlmostIdle")
-                  _ <- s.setScrollbarsHidden(true)
                   shot <- s.captureScreenshot(
                     "jpeg",
                     quality = Some(80),
